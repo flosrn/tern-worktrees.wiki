@@ -59,7 +59,7 @@ To move the worktree of a branch into the worktree root from a directory that is
 *Avoid*: Adopt, migrate, import
 
 **Hard-to-rebuild file**:
-An ignored file that no build, install or tool run makes again, for example a `.env` file. Its loss counts as work to lose. Ignored build output, installed packages and tool caches are not hard to rebuild. At teardown, a copy with the bytes of the file at the same path in the main checkout also does not count.
+An ignored file that no build, install or tool run makes again, for example a `.env` file. Its loss counts as work to lose. Ignored build output, installed packages and tool caches are not hard to rebuild. A repository can name more rebuildable path segments in the `rebuildable` key of the main checkout's `.tern/worktree.json`, for example a log or a generated declaration. At teardown, a copy with the bytes of the file at the same path in the main checkout also does not count.
 *Avoid*: Secret file, precious file
 
 **Work to lose**:
@@ -76,7 +76,7 @@ The removal of a managed worktree and, as the teardown policy says, of its branc
 The consented teardown at the real end of an omp delivery. It uses a saved list of managed worktrees with merged pull requests in one repository. It waits for the caller to exit and reports the result after the tab closes. It preserves work to lose, busy worktrees and blocked orchestration lanes.
 
 **Finish cause**:
-The stable `code` that identifies why delivery finish kept a target or reported an execution error. Each entry has `path`, `code` and optional `detail` containing an external exception message for inspection. Automation matches the code. Tern shows a readable label. The [finish cause table](https://github.com/flosrn/tern-worktrees/blob/7b5b129e4d7b1e2e87a5462fb6f86175e3d3a8fb/skills/tern-worktrees/SKILL.md#finish-causes) lists the codes. This term does not change the `reason` fields of `clean`.
+The stable `code` that identifies why delivery finish kept a target or reported an execution error. Each entry has `path`, `code` and optional `detail` containing an external exception message for inspection. Automation matches the code. Tern shows a readable label. The [finish cause table](https://github.com/flosrn/tern-worktrees/blob/19c5f4ec8dd0b77bfc2ec444ae9ba3a8c7489a2d/skills/tern-worktrees/SKILL.md#finish-causes) lists the codes. This term does not change the `reason` fields of `clean`.
 
 **Teardown policy**:
 The rule that tells a teardown what to do with the branch: keep it, delete it when merged, or delete it.
