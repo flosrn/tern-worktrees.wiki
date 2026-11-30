@@ -73,10 +73,10 @@ The removal of a managed worktree and, as the teardown policy says, of its branc
 *Avoid*: Cleanup, delete, close
 
 **Delivery finish**:
-The consented teardown at the real end of an omp delivery. It uses a saved list of managed worktrees with merged pull requests in one repository. It waits for the caller to exit and reports the result after the tab closes. It preserves work to lose, busy worktrees and blocked orchestration lanes.
+The consented teardown at the real end of an omp delivery. The saved plan covers the current worktree when that worktree has a merged pull request. It waits for the caller to exit and reports the result after the tab closes. It preserves work to lose, busy worktrees and blocked orchestration lanes.
 
 **Finish cause**:
-The stable `code` that identifies why delivery finish kept a target or reported an execution error. Each entry has `path`, `code` and optional `detail` containing an external exception message for inspection. Automation matches the code. Tern shows a readable label. The [finish cause table](https://github.com/flosrn/tern-worktrees/blob/9026f10795a6291ef2fec5d94977440ebcf16049/skills/tern-worktrees/SKILL.md#finish-causes) lists the codes. This term does not change the `reason` fields of `clean`.
+The stable `code` that identifies why delivery finish kept a target or reported an execution error. Each entry has `path`, `code` and optional `detail` containing an external exception message for inspection. Automation matches the code. Tern shows a readable label. The [finish cause table](https://github.com/flosrn/tern-worktrees/blob/a718d264d303fecfc6218a0d5da2c4daf1e69f78/skills/tern-worktrees/SKILL.md#finish-causes) lists the codes. This term does not change the `reason` fields of `clean`.
 
 **Teardown policy**:
 The rule that tells a teardown what to do with the branch: keep it, delete it when merged, or delete it.
