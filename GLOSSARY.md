@@ -30,10 +30,6 @@ A Tern tab with its panes in a managed worktree.
 The one Tern session that holds the tabs of one repository: its main checkout and its worktree tabs. The plugin opens each worktree tab there, and makes the session when the repository has none.
 *Avoid*: Project session, workspace
 
-**Worktree row**:
-A row in the Tern command palette that opens the worktree tab of one branch or pull request.
-*Avoid*: Palette entry, worktree command
-
 **Issue branch**:
 A branch made or reused by `create --issue`, named `<prefix>/<number>-<slug>` unless the user overrides the name. The prefix is `fix` for a `Bug` issue type or a label in `issueBranch.fixLabels`, otherwise `feat`. Its `branch.<branch>.ternIssue` git setting records the issue URL. This local association writes nothing on GitHub unless `issueBranch.linkOnGitHub` is true.
 *Avoid*: Issue worktree, ticket branch
@@ -76,7 +72,7 @@ The removal of a managed worktree and, as the teardown policy says, of its branc
 The consented teardown at the real end of an omp delivery. The saved plan covers the current worktree and the worktrees the run registered, when they have a merged pull request. It waits for the caller to exit and reports the result after the tab closes. It preserves work to lose, busy worktrees and blocked orchestration lanes.
 
 **Finish cause**:
-The stable `code` that identifies why delivery finish kept a target or reported an execution error. Each entry has `path`, `code` and optional `detail` containing an external exception message for inspection. Automation matches the code. Tern shows a readable label. The [finish cause table](https://github.com/flosrn/tern-worktrees/blob/b4239d47ea5d3e9ec16515bb6820551d56a06595/skills/tern-worktrees/SKILL.md#finish-causes) lists the codes. This term does not change the `reason` fields of `clean`.
+The stable `code` that identifies why delivery finish kept a target or reported an execution error. Each entry has `path`, `code` and optional `detail` containing an external exception message for inspection. Automation matches the code. Tern shows a readable label. The [finish cause table](https://github.com/flosrn/tern-worktrees/blob/be989e1ec92a61f3b858966a5f2e11baa616fdad/skills/tern-worktrees/SKILL.md#finish-causes) lists the codes. This term does not change the `reason` fields of `clean`.
 
 **Teardown policy**:
 The rule that tells a teardown what to do with the branch: keep it, delete it when merged, or delete it.
